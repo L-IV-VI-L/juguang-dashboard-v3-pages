@@ -167,7 +167,9 @@
     function show(step) {
       page = (page + step + pages) % pages;
       const rows = items.slice(page * pageSize, (page + 1) * pageSize);
-      byId(target).replaceChildren(...(rows.length ? rows.map(render) : [placeholder()]));
+      const children = rows.map(render);
+      if (!children.length && placeholder) children.push(placeholder());
+      byId(target).replaceChildren(...children);
       byId(counter).textContent = (page + 1) + " / " + pages;
     }
     for (const [id, step] of [[previous, -1], [next, 1]]) {
@@ -187,15 +189,14 @@
   }
 
   const shopPager = pager(4, "shop-rows", "shops-page", "prev-shop", "next-shop", shopRow, shopPlaceholder);
-  const roomPager = pager(3, "room-list", "rooms-page", "prev-room", "next-room", roomCard,
-    () => element("p", snapshot.liveAt?.slice(0, 10) === displayedRoomDay ? "当前无在播直播间" : "今日在播数据待更新", "muted"));
+  const roomPager = pager(3, "room-list", "rooms-page", "prev-room", "next-room", roomCard);
 
   function renderRooms(day) {
     displayedRoomDay = day;
     const total = snapshot.todayRoomCount;
     const knownTotal = snapshot.todayRoomDate === day && Number.isSafeInteger(total) && total >= 0;
     byId("rooms-total").textContent = knownTotal ? `今日共 ${number.format(total)} 场直播` : "";
-    roomPager.replace(snapshot.liveAt?.slice(0, 10) === day ? snapshot.liveRooms || [] : []);
+    roomPager.replace(knownTotal ? snapshot.todayRooms || [] : []);
   }
 
   function render() {
@@ -216,7 +217,7 @@
         ![data.summaryAt, data.shopsAt, data.liveAt].every(value => value == null || timestamp(value)) ||
         !overview.every(([key]) => data.summary?.[key] &&
           (data.summary[key].value === null || Number.isFinite(data.summary[key].value))) ||
-        !records(data.shops) || !records(data.liveRooms)) return false;
+        !records(data.shops) || !records(data.todayRooms === undefined ? data.liveRooms : data.todayRooms)) return false;
     if (snapshot.generatedAt && data.generatedAt < snapshot.generatedAt) return true;
     const content = JSON.stringify(data);
     if (content !== lastContent) {

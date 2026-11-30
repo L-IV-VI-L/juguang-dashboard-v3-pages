@@ -66,7 +66,7 @@ jobs:
                        "business-trend.png", "official-gold-badge.png", "business-barlow-semibold.ttf",
                        "business-barlow-LICENSE.txt"):
               shutil.copyfile(name, site / name)
-          for row in [*snap["shops"], *snap["liveRooms"]]:
+          for row in [*snap["shops"], *snap["todayRooms"]]:
               logo = row.get("logoUrl")
               if logo is None:
                   continue
