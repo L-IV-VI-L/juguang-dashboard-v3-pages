@@ -192,6 +192,9 @@
 
   function renderRooms(day) {
     displayedRoomDay = day;
+    const total = snapshot.todayRoomCount;
+    const knownTotal = snapshot.todayRoomDate === day && Number.isSafeInteger(total) && total >= 0;
+    byId("rooms-total").textContent = knownTotal ? `今日共 ${number.format(total)} 场直播` : "";
     roomPager.replace(snapshot.liveAt?.slice(0, 10) === day ? snapshot.liveRooms || [] : []);
   }
 

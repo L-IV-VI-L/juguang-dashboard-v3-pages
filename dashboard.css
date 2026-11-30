@@ -152,10 +152,10 @@ button { font: inherit; }
 .page-button:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .page-button:disabled { opacity: .5; cursor: default; }
 .table-wrap { flex: 1; min-width: 0; overflow-x: auto; scrollbar-color: var(--rule) transparent; }
-.shop-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .65rem; }
-.shop-heading h2, #shop-period { white-space: nowrap; }
-#shop-period { color: var(--muted); font-size: .75rem; }
-#shop-period:empty { display: none; }
+.detail-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .65rem; }
+.detail-heading h2, .detail-heading small { white-space: nowrap; }
+.detail-heading small { color: var(--muted); font-size: .75rem; }
+.detail-heading small:empty { display: none; }
 table { width: 100%; min-width: 51rem; table-layout: fixed; border-collapse: collapse; font-size: .92rem; }
 .shops th:first-child { width: 24%; }
 .shops th:nth-child(2) { width: 7%; }

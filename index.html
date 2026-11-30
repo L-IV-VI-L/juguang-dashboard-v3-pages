@@ -13,11 +13,11 @@
       document.querySelector('meta[name="theme-color"]').content = "#0b2d5d";
     }
   </script>
-  <link rel="stylesheet" href="dashboard.css?v=trend-arrow-svg-1">
+  <link rel="stylesheet" href="dashboard.css?v=room-total-1">
   <link rel="stylesheet" href="blue-preview.css?v=3">
   <script defer src="snapshot.js"></script>
   <script defer src="monthly.js?v=video-target-1"></script>
-  <script defer src="dashboard.js?v=trend-arrow-svg-1"></script>
+  <script defer src="dashboard.js?v=room-total-1"></script>
 </head>
 <body>
   <main class="board">
@@ -41,7 +41,7 @@
     <div class="details">
       <section class="shops" aria-labelledby="shops-title">
         <div class="section-head">
-          <div class="shop-heading"><h2 id="shops-title">商家经营明细</h2><small id="shop-period"></small></div>
+          <div class="detail-heading"><h2 id="shops-title">商家经营明细</h2><small id="shop-period"></small></div>
           <button type="button" id="rotation" class="page-button" aria-controls="shop-rows room-list" aria-pressed="false">暂停轮播</button>
           <nav class="pager" aria-label="商家分页">
             <button type="button" class="page-button" id="prev-shop" aria-label="上一页商家">‹</button>
@@ -58,7 +58,7 @@
       </section>
       <section class="rooms" aria-labelledby="rooms-title">
         <div class="section-head">
-          <h2 id="rooms-title">在播直播间</h2>
+          <div class="detail-heading"><h2 id="rooms-title">在播直播间</h2><small id="rooms-total"></small></div>
           <nav class="pager" aria-label="直播间分页">
             <button type="button" class="page-button" id="prev-room" aria-label="上一页直播间">‹</button>
             <span id="rooms-page">1 / 1</span>
